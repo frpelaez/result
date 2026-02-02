@@ -25,7 +25,6 @@ func Err[T any](err error) Result[T] {
 // Useful to call over a function call that returns (value T, err error)
 //
 // Example:
-//
 //     res := result.Wrap(os.Open("file.txt"))
 func Wrap[T any](value T, err error) Result[T] {
 	return Result[T]{
@@ -107,7 +106,7 @@ func (r Result[T]) MapErr(fn func(error) error) Result[T] {
 	return r
 }
 
-// Returns the value producen by the passed function using the wrapped value in the Ok case. Propagates the error in the Err case.
+// Returns the value producer by the passed function using the wrapped value in the Ok case. Propagates the error in the Err case
 //
 // Usefull to chain various operations that might fail
 func AndThen[T, U any](r Result[T], fn func(T) Result[U]) Result[U] {
